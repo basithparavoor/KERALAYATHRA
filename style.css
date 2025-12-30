@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root{
+  --brand-primary:#6b4f3f;
+  --brand-accent:#c3a773;
+  --bg:#f9f6f1;
+  --text:#222;
+  --muted:#666;
+  --shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+/* Base */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Roboto,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+}
+
+/* Header */
+.main-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:linear-gradient(135deg,#4f3a2f,var(--brand-primary));
+}
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{height:46px}
+nav a{
+  color:#fff;
+  margin:0 14px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+/* Inner Page Header */
+.page-header{
+  background:linear-gradient(135deg,#4f3a2f,var(--brand-primary));
+  color:#fff;
+  padding:70px 20px 60px;
+  text-align:center;
+}
+.page-header h1{
+  margin:0;
+  font-size:36px;
+}
+.page-header p{
+  margin-top:10px;
+  font-size:18px;
+  opacity:.9;
+}
+
+/* Hero */
+.hero{position:relative;height:90vh}
+.hero img{width:100%;height:100%;object-fit:cover}
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.hero-content{
+  position:absolute;inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  text-align:center;
+}
+.hero-content h1{font-size:42px}
+
+/* Layout */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:70px 20px;
+}
+.container p,
+.container ul{
+  max-width:780px;
+  margin:0 auto 18px;
+  font-size:17px;
+}
+
+/* Headings */
+.container h2{
+  text-align:center;
+  margin:60px 0 30px;
+  font-size:30px;
+  color:var(--brand-primary);
+}
+
+/* Cards */
+.grid{
+  display:grid;
+  gap:30px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+.card{
+  background:#fff;
+  padding:30px;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+}
+
+/* Buttons */
+.btn{
+  background:var(--brand-primary);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:8px;
+  text-decoration:none;
+  display:inline-block;
+  font-weight:600;
+}
+.btn.accent{
+  background:var(--brand-accent);
+  color:#000;
+}
+.btn.large{font-size:18px}
+
+/* Leaders */
+.leaders-grid{
+  display:grid;
+  gap:40px;
+  margin-top:40px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+.leader-card{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.leader-card img{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:18px;
+}
+.leader-title{
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+/* Contact */
+.contact-form{
+  max-width:600px;
+  margin:50px auto 0;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.contact-form input,
+.contact-form textarea{
+  padding:14px 16px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  font-size:15px;
+}
+.contact-form textarea{
+  min-height:120px;
+  resize:vertical;
+}
+
+/* Keralayathra Map */
+.map-wrapper{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.kerala-map{width:260px}
+.kerala-map path{
+  fill:#e0d6c9;
+  stroke:#444;
+  stroke-width:1;
+  cursor:pointer;
+  transition:.3s;
+}
+.kerala-map path:hover{
+  fill:var(--brand-primary);
+}
+.map-info{
+  background:#fff;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  max-width:360px;
+  min-height:220px;
+}
+
+/* Footer */
+.site-footer{
+  background:#0f0f0f;
+  color:#bbb;
+  margin-top:60px;
+}
+.footer-container{
+  max-width:1200px;
+  margin:auto;
+  padding:40px 20px;
+  display:grid;
+  gap:40px;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+.footer-bottom{
+  border-top:1px solid #333;
+  text-align:center;
+  padding:16px;
+  font-size:14px;
+}
+
+/* Animations */
+.animate-fade{animation:fade 1.2s ease}
+.animate-up{animation:up 1s ease}
+.delay{animation-delay:.25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+/* ================================
+   KERALAYATHRA – PNG MAP
+================================ */
+
+.kerala-map-png {
+  position: relative;
+  width: 340px;
+  height: 650px;
+}
+
+/* Common district style */
+.kerala-map-png .district {
+  position: absolute;
+  cursor: pointer;
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.kerala-map-png .district:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.25));
+}
+
+/* POSITIONING (ADJUST ONLY ONCE IF NEEDED) */
+
+.kasaragod {
+  top: 0;
+  left: 90px;
+  width: 150px;
+}
+
+.kannur {
+  top: 90px;
+  left: 95px;
+  width: 160px;
+}
+
+.kozhikode {
+  top: 200px;
+  left: 100px;
+  width: 170px;
+}
+
+.malappuram {
+  top: 310px;
+  left: 105px;
+  width: 175px;
+}
+
+.thrissur {
+  top: 390px;
+  left: 110px;
+  width: 170px;
+}
+
+.ernakulam {
+  top: 450px;
+  left: 115px;
+  width: 165px;
+}
+
+.tvm {
+  top: 540px;
+  left: 120px;
+  width: 160px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .kerala-map-png {
+    margin: auto;
+    transform: scale(.9);
+  }
+}
+/* ================================
+   KERALAYATHRA – 14 DISTRICTS + 16 POINTS
+================================ */
+
+.kerala-map-container {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+}
+
+.kerala-base-map {
+  width: 100%;
+  display: block;
+}
+
+/* ================================
+   MAP POINT STYLES
+================================ */
+
+/* Common */
+.map-point {
+  position: absolute;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+
+.map-point:hover {
+  transform: scale(1.3);
+}
+
+/* MAIN (16 points) */
+.map-point.main {
+  width: 14px;
+  height: 14px;
+  background: #c62828;       /* red */
+  border: 3px solid #fff;
+  animation: pulse 1.8s infinite;
+  z-index: 3;
+}
+
+/* SUB (other points) */
+.map-point.sub {
+  width: 8px;
+  height: 8px;
+  background: #2e7d32;       /* green */
+  border: 2px solid #fff;
+  z-index: 2;
+}
+
+/* Pulse animation for main points */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(198,40,40,.6); }
+  70% { box-shadow: 0 0 0 10px rgba(198,40,40,0); }
+  100% { box-shadow: 0 0 0 0 rgba(198,40,40,0); }
+}
+
+/* POINT POSITIONS (ADJUST ONCE) */
+
+.p1  { top: -6%;  left: -3%; }    
+.p2  { top: -1%; left: 0%; }  
+.p3  { top: 5%; left: 4%; }   
+.p4  { top: 14%; left: 13%; }  
+.p5  { top: 19%; left: 20%; }   
+
+.p6  { top: 24%; left: 30%; }  
+.p7  { top: 25%; left: 32%; }   
+.p8  { top: 25%; left: 33%; }   
+.p9  { top: 28%; left: 39%; }   
+
+.p10 { top: 31.3%; left: 37%; }   
+.p11 { top: 32%; left: 36%; }   
+.p12 { top: 26%; left: 42%; }   
+.p13 { top: 23%; left: 45%; }   
+
+.p14 { top: 54%; left: 36%; }  
+.p15 { top: 57%; left: 38%; }  
+.p16 { top: 60%; left: 40%; } 
+
+.p17 { top: 8%;  left: 10%; }  
+.p18 { top: 11%; left: 18%; }
+.p19 { top: 15%; left: 22%; }
+.p20 { top: 19%; left: 26%; }
+
+.p21 { top: 23%; left: 28%; }
+.p22 { top: 27%; left: 30%; }
+.p23 { top: 31%; left: 32%; }
+.p24 { top: 35%; left: 34%; }
+
+.p25 { top: 39%; left: 36%; }
+.p26 { top: 43%; left: 38%; }
+.p27 { top: 47%; left: 40%; }
+.p28 { top: 51%; left: 42%; }
+
+.p29 { top: 55%; left: 44%; }
+.p30 { top: 59%; left: 46%; }
+.p31 { top: 63%; left: 48%; }
+
+.p32 { top: 20%; left: 12%; }
+.p33 { top: 24%; left: 14%; }
+.p34 { top: 28%; left: 16%; }
+.p35 { top: 32%; left: 18%; }
+
+.p36 { top: 36%; left: 20%; }
+.p37 { top: 40%; left: 22%; }
+.p38 { top: 44%; left: 24%; }
+.p39 { top: 48%; left: 26%; }
+
+.p40 { top: 48%; left: 26%; }
+.p41 { top: 48%; left: 26%; }
+.p42 { top: 48%; left: 26%; }
+.p43 { top: 48%; left: 26%; }
+
+.p44 { top: 48%; left: 26%; }
+.p45 { top: 48%; left: 26%; }
+.p46 { top: 48%; left: 26%; }
+.p47 { top: 48%; left: 26%; }
+
+
+/* Mobile */
+@media (max-width: 768px) {
+  .kerala-map-container {
+    margin: auto;
+  }
+}
+.map-info h3 {
+  margin-top: 0;
+  color: var(--brand-primary);
+}
+
+.map-info p {
+  margin: 6px 0;
+  font-size: 15px;
+}
